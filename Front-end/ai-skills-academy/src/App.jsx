@@ -2,6 +2,9 @@
 import "./App.css";
 
 function App() {
+  // Link de pagamento configurado por variável de ambiente
+  const paymentLink = import.meta.env.VITE_STRIPE_PAYMENT_LINK;
+
   return (
     <div className="app">
       {/* HEADER */}
@@ -88,8 +91,6 @@ function App() {
 
           <div className="product-grid">
             <article className="product-card">
-
-              {/* ORIGINAL PRODUCT COVER */}
               <div className="product-cover">
                 <span className="discount">61% OFF</span>
 
@@ -100,7 +101,6 @@ function App() {
                 />
               </div>
 
-              {/* PRODUCT INFORMATION */}
               <div className="product-info">
                 <span className="product-category">
                   BUSINESS & AI
@@ -122,14 +122,23 @@ function App() {
                 </div>
 
                 {/* STRIPE CHECKOUT */}
-                <a
-                  href="https://buy.stripe.com/test_14A00c1qLb5v2YkePT0sU00"
-                  className="buy-button"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Buy Now →
-                </a>
+                {paymentLink ? (
+                  <a
+                    href={paymentLink}
+                    className="buy-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Buy Now →
+                  </a>
+                ) : (
+                  <span
+                    className="buy-button"
+                    aria-disabled="true"
+                  >
+                    Payment link coming soon
+                  </span>
+                )}
 
                 <span className="product-note">
                   Digital product · Instant access
