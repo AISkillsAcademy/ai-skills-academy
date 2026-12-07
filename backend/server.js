@@ -335,7 +335,7 @@ app.post("/test-email-pdf", async (req, res) => {
 // INICIALIZAÇÃO DO SERVIDOR
 // ==========================================
 
-const server = app.listen(PORT, "127.0.0.1", () => {
+const server = app.listen(PORT, "0.0.0.0", () => {
   console.log("--------------------------------------");
   console.log("AI SKILLS ACADEMY - BACKEND");
   console.log("--------------------------------------");
